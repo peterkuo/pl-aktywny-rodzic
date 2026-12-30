@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pl-PL" data-region="PL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f7f5f2">
+  <meta name="description" content="Kalkulator programu Aktywny Rodzic 2026 (Dz.U. 2026 poz. 532): porównanie Aktywni rodzice w pracy (1 500/1 900 zł), Aktywnie w żłobku (limit opłaty 2 200 zł), Aktywnie w domu (500 zł) oraz Rodzina 800+ — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aktywny Rodzic 2026 · Kalkulator">
+  <meta property="og:description" content="Porównaj 3 ścieżki programu Aktywny Rodzic 2026 i świadczenie 800+ w 100% offline (płaca min. 4 806 zł, limit żłobka 2 200 zł).">
+  <title>Aktywny Rodzic 2026 · Kalkulator</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="PL">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9-9.5C1.5 7.8 4.2 4 7.8 4c2.1 0 3.5 1.1 4.2 2.4C12.7 5.1 14.1 4 16.2 4 19.8 4 22.5 7.8 21 11.5 19 16.5 12 21 12 21z"/></svg>
+          <strong id="appTitle" data-text="appTitle">Aktywny Rodzic 2026 · Kalkulator</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">PL · 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Cofnij" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Ponów" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Pomoc i ustawienia" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Stawki z 2026 r. (płaca minimalna 4 806 zł, limit żłobkowy 2 200 zł). Od 1 stycznia 2027 r. obowiązuje nowa płaca minimalna (4 950 zł), a od 1 kwietnia 2027 r. nowe obwieszczenie limitu żłobkowego — sprawdź aktualne dane na gov.pl/web/rodzina i zus.pl.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Zapisane ustawienia były uszkodzone lub niezgodne i zostały przywrócone do wartości domyślnych.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Wyczyść zapisane dane</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span id="errorBannerMsg" data-text="errorRecovery">Sprawdź wprowadzone wartości lub przywróć ustawienia domyślne.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Resetuj</button>
+    </div>
+
+    <div class="workbench-grid">
+      <section class="card input-card" aria-labelledby="inputsTitle">
+        <div class="card-head">
+          <h1 id="inputsTitle" class="card-title" data-text="inputsTitle">Dane rodziny i opieki</h1>
+          <div class="preset-row" role="group" aria-label="Przykładowe scenariusze">
+            <button id="presetNursery1150Btn" type="button" class="chip-btn is-active" data-text="presetNursery1150">Żłobek 1 150 zł</button>
+            <button id="presetCliff2350Btn" type="button" class="chip-btn" data-text="presetCliff2350">Próg &gt;2 200 zł</button>
+            <button id="presetDisabilityBtn" type="button" class="chip-btn" data-text="presetDisability">Niepełnosprawność</button>
+            <button id="presetSingleEarnerBtn" type="button" class="chip-btn" data-text="presetSingleEarner">1 pracujący · Dom</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label" data-text="householdTypeLabel">Model rodziny</span>
+            <select id="householdType" name="householdType">
+              <option value="couple" data-text="hhCouple">Dwoje rodziców / opiekunów</option>
+              <option value="single" data-text="hhSingle">Rodzic samotnie wychowujący</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-text="childAgeLabel">Wiek dziecka (miesiące, 0–59)</span>
+            <input id="childAgeMonths" name="childAgeMonths" type="text" size="1" inputmode="numeric" value="18" autocomplete="off">
+            <small id="errChildAgeMonths" class="field-err" hidden></small>
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-text="nurseryStayFeeLabel">Czesne za pobyt w żłobku (zł/mies., bez wyżywienia)</span>
+            <input id="nurseryStayFeePln" name="nurseryStayFeePln" type="text" size="1" inputmode="decimal" value="1150.00" autocomplete="off">
+            <small id="errNurseryStayFeePln" class="field-err" hidden></small>
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-text="nurseryMealFeeLabel">Wyżywienie w żłobku (zł/mies., nieobjęte dopłatą)</span>
+            <input id="nurseryMealFeePln" name="nurseryMealFeePln" type="text" size="1" inputmode="decimal" value="350.00" autocomplete="off">
+            <small id="errNurseryMealFeePln" class="field-err" hidden></small>
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-text="parentAZusLabel">Podstawa ZUS rodzica A (zł brutto/mies.)</span>
+            <input id="parentAZusBasePln" name="parentAZusBasePln" type="text" size="1" inputmode="decimal" value="6000.00" autocomplete="off">
+            <small id="errParentAZusBasePln" class="field-err" hidden></small>
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-text="parentAStatusLabel">Status ZUS rodzica A</span>
+            <select id="parentAStatus" name="parentAStatus">
+              <option value="standard" data-text="statusStandard">Standardowy (UoP / UZ / B2B · próg 50%)</option>
+              <option value="preferential" data-text="statusPreferential">Preferencyjny ZUS / Mały ZUS+ (próg 30%)</option>
+              <option value="ulga_na_start" data-text="statusUlga">Ulga na start (podstawa 30% = 1 441,80 zł)</option>
+              <option value="krus_uniformed" data-text="statusKrus">KRUS / Służby mundurowe (100% = 4 806 zł)</option>
+            </select>
+          </label>
+
+          <label class="field" id="parentBBaseWrap">
+            <span class="field-label" data-text="parentBZusLabel">Podstawa ZUS rodzica B (zł brutto/mies.)</span>
+            <input id="parentBZusBasePln" name="parentBZusBasePln" type="text" size="1" inputmode="decimal" value="4806.00" autocomplete="off">
+            <small id="errParentBZusBasePln" class="field-err" hidden></small>
+          </label>
+
+          <label class="field" id="parentBStatusWrap">
+            <span class="field-label" data-text="parentBStatusLabel">Status ZUS rodzica B</span>
+            <select id="parentBStatus" name="parentBStatus">
+              <option value="standard" data-text="statusStandard">Standardowy (UoP / UZ / B2B · próg 50%)</option>
+              <option value="preferential" data-text="statusPreferential">Preferencyjny ZUS / Mały ZUS+ (próg 30%)</option>
+              <option value="ulga_na_start" data-text="statusUlga">Ulga na start (podstawa 30% = 1 441,80 zł)</option>
+              <option value="krus_uniformed" data-text="statusKrus">KRUS / Służby mundurowe (100% = 4 806 zł)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-text="priorRkoLabel">Wcześniej pobrane RKO na to dziecko (zł, max 12 000)</span>
+            <input id="priorRkoClaimedPln" name="priorRkoClaimedPln" type="text" size="1" inputmode="decimal" value="0.00" autocomplete="off">
+            <small id="errPriorRkoClaimedPln" class="field-err" hidden></small>
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-text="parentShareFeeLabel">Twój udział w czesnym żłobka (zł, opieka naprzemienna)</span>
+            <input id="parentStayFeeSharePln" name="parentStayFeeSharePln" type="text" size="1" inputmode="decimal" value="575.00" autocomplete="off">
+            <small id="errParentStayFeeSharePln" class="field-err" hidden></small>
+          </label>
+        </div>
+
+        <fieldset class="options-group">
+          <legend data-text="optionsLegend">Opieka, 800+ i sytuacje szczególne</legend>
+          <div class="check-grid">
+            <label class="check-item"><input id="attendsNursery" type="checkbox" checked><span data-text="optAttendsNursery">Dziecko uczęszcza do żłobka / klubu dziecięcego / dziennego opiekuna</span></label>
+            <label class="check-item"><input id="reached20Weeks" type="checkbox"><span data-text="optReached20Weeks">Dziecko (4 mies.) ukończyło już 20 tygodni życia (art. 7 ustawy żłobkowej)</span></label>
+            <label class="check-item"><input id="disabilityPts7And8" type="checkbox"><span data-text="optDisability">Orzeczenie o niepełnosprawności ze wskazaniami pkt 7 i 8 (1 900 zł)</span></label>
+            <label class="check-item"><input id="include800Plus" type="checkbox" checked><span data-text="optInclude800">Uwzględnij świadczenie Rodzina 800+ (800 zł/mies.)</span></label>
+            <label class="check-item"><input id="sharedCustody" type="checkbox"><span data-text="optSharedCustody">Opieka naprzemienna (orzeczenie sądu · podział 50/50)</span></label>
+            <label class="check-item"><input id="withinNurserySchoolYear" type="checkbox" checked><span data-text="optWithinSchoolYear">Dziecko nadal w roku szkolnym (do 31.08), w którym kończy 3 lata</span></label>
+            <label class="check-item"><input id="preschoolUnavailableExtTo4" type="checkbox"><span data-text="optExtTo4">Brak miejsca w przedszkolu (przedłużenie żłobka do 4. roku życia)</span></label>
+          </div>
+        </fieldset>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummaryBtn">Kopiuj podsumowanie</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Udostępnij</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsvBtn">Eksportuj CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Drukuj (A4)</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="resetBtn">Domyślne</button>
+        </div>
+        <label class="share-opt-row">
+          <input id="shareIncludeScenarioBtn" type="checkbox">
+          <span data-text="shareIncludeScenarioLabel">Dołącz opis wyniku do udostępnienia</span>
+        </label>
+
+        <div class="trace-bar">
+          <span class="trace-k" data-text="traceRuleLabel">Podstawa prawna</span>
+          <span id="traceRuleVal" class="trace-v">—</span>
+        </div>
+      </section>
+
+      <section class="card hero-card" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabelBest">Łączne miesięczne wsparcie państwa (najkorzystniejsza ścieżka)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">—</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr" data-derived-output>—</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr" data-derived-output>—</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barWorkLabel">Aktywni rodzice w pracy</span>
+            <div class="bar-track"><span id="barWorkFill" class="bar-fill bar-work" style="width:0%"></span></div>
+            <span id="barWorkVal" class="bar-val num" dir="ltr" data-derived-output>—</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barNurseryLabel">Aktywnie w żłobku</span>
+            <div class="bar-track"><span id="barNurseryFill" class="bar-fill bar-nursery" style="width:0%"></span></div>
+            <span id="barNurseryVal" class="bar-val num" dir="ltr" data-derived-output>—</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barHomeLabel">Aktywnie w domu</span>
+            <div class="bar-track"><span id="barHomeFill" class="bar-fill bar-home" style="width:0%"></span></div>
+            <span id="barHomeVal" class="bar-val num" dir="ltr" data-derived-output>—</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <span class="kpi-k" data-text="kpiTrackLabel">Aktywny Rodzic (wybrana ścieżka)</span>
+            <strong id="kpiTrackOut" class="kpi-v num" dir="ltr" data-derived-output>—</strong>
+            <small id="kpiTrackSub" class="kpi-s" data-derived-output>—</small>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-k" data-text="kpi800Label">Rodzina 800+</span>
+            <strong id="kpi800Out" class="kpi-v num" dir="ltr" data-derived-output>—</strong>
+            <small id="kpi800Sub" class="kpi-s" data-derived-output>—</small>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-k" data-text="kpiNetFeeLabel">Koszt żłobka po dopłacie (pobyt)</span>
+            <strong id="kpiNetFeeOut" class="kpi-v num" dir="ltr" data-derived-output>—</strong>
+            <small id="kpiNetFeeSub" class="kpi-s" data-derived-output>—</small>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-k" data-text="kpiZusLabel">Łączna podstawa ZUS</span>
+            <strong id="kpiZusOut" class="kpi-v num" dir="ltr" data-derived-output>—</strong>
+            <small id="kpiZusSub" class="kpi-s" data-derived-output>—</small>
+          </div>
+        </div>
+
+        <div id="insightBanner" class="insight-banner" data-tone="ok">—</div>
+
+        <div class="table-wrap">
+          <h2 class="table-title" data-text="tableTitle">Porównanie wszystkich 3 ścieżek programu Aktywny Rodzic (2026)</h2>
+          <table class="bd-table">
+            <thead>
+              <tr>
+                <th data-text="thTrack">Świadczenie</th>
+                <th data-text="thStatus">Kwalifikacja</th>
+                <th class="num" data-text="thBenefit">Kwota mies.</th>
+                <th class="num" data-text="thWith800">Razem z 800+</th>
+                <th data-text="thNote">Uwagi / odbiorca</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="trWork">
+                <td data-text="rowWork">1. Aktywni rodzice w pracy („babciowe”)</td>
+                <td id="tdWorkStatus" data-derived-output>—</td>
+                <td id="tdWorkAmt" class="num" dir="ltr" data-derived-output>—</td>
+                <td id="tdWork800" class="num" dir="ltr" data-derived-output>—</td>
+                <td id="tdWorkNote" data-derived-output>—</td>
+              </tr>
+              <tr id="trNursery">
+                <td data-text="rowNursery">2. Aktywnie w żłobku</td>
+                <td id="tdNurseryStatus" data-derived-output>—</td>
+                <td id="tdNurseryAmt" class="num" dir="ltr" data-derived-output>—</td>
+                <td id="tdNursery800" class="num" dir="ltr" data-derived-output>—</td>
+                <td id="tdNurseryNote" data-derived-output>—</td>
+              </tr>
+              <tr id="trHome">
+                <td data-text="rowHome">3. Aktywnie w domu</td>
+                <td id="tdHomeStatus" data-derived-output>—</td>
+                <td id="tdHomeAmt" class="num" dir="ltr" data-derived-output>—</td>
+                <td id="tdHome800" class="num" dir="ltr" data-derived-output>—</td>
+                <td id="tdHomeNote" data-derived-output>—</td>
+              </tr>
+              <tr id="tr800" class="row-total">
+                <td data-text="row800">Dodatkowo: Rodzina 800+</td>
+                <td id="td800Status" data-derived-output>—</td>
+                <td id="td800Amt" class="num" dir="ltr" data-derived-output>—</td>
+                <td id="td800Total" class="num" dir="ltr" data-derived-output>—</td>
+                <td id="td800Note" data-derived-output>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <h2 id="helpTitle" data-text="helpTitle">Ustawienia, źródła prawne i offline</h2>
+      <button id="close" type="button" class="icon-btn" aria-label="Zamknij">✕</button>
+    </div>
+    <div class="dialog-body">
+      <label class="field">
+        <span class="field-label" data-text="languageLabel">Język interfejsu</span>
+        <select id="language" aria-label="Język"></select>
+      </label>
+
+      <label class="check-item">
+        <input id="persistToggle" type="checkbox">
+        <span data-text="persistLabel">Zapamiętaj moje dane w tej przeglądarce (opt-in)</span>
+      </label>
+      <p class="dialog-note" data-text="persistHelp">Domyślnie wyłączone — aplikacja nie zapisuje żadnych danych w localStorage bez Twojej zgody.</p>
+
+      <section class="dialog-section">
+        <h3 data-text="sourcesTitle">Oficjalne źródła prawne (2026)</h3>
+        <p class="dialog-note" data-text="sourcesNote">Ustawa „Aktywny rodzic” (t.j. Dz.U. 2026 poz. 532), płaca minimalna 2026 = 4 806 zł (Dz.U. 2025 poz. 1242), limit opłaty żłobkowej 2 200 zł (M.P. 2025 poz. 283 i M.P. 2026 poz. 318), Rodzina 800+ (Dz.U. 2016 poz. 195 ze zm.).</p>
+      </section>
+
+      <!-- web:install -->
+      <section class="dialog-section">
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updates">Sprawdź aktualizację</button>
+        <p data-text="browserUpdates" class="dialog-note">Zainstalowana wersja PWA aktualizuje się wyłącznie po ręcznym kliknięciu.</p>
+        <p id="updateStatus" class="dialog-note" role="status" hidden></p>
+        <a id="offline" href="./offline.html" download="pl-aktywny-rodzic-offline.html" class="btn-secondary" data-text="downloadOffline">Pobierz plik offline.html</a>
+        <p data-text="downloadHelp" class="dialog-note">Jednoplikowa wersja offline działająca bez internetu (file://).</p>
+        <div id="versions" hidden>
+          <p id="activeVersion" class="dialog-note" hidden></p>
+          <p id="versionNotice" class="dialog-note" hidden></p>
+          <details id="allVersions" hidden>
+            <summary data-text="pastVersionsLabel">Poprzednie wersje</summary>
+            <ul id="pastVersions"></ul>
+          </details>
+        </div>
+      </section>
+      <!-- /web:install -->
+
+      <footer class="dialog-foot">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener" data-text="moreApps">Więcej kalkulatorów</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=pl-aktywny-rodzic&amp;v=v001&amp;lang=pl-PL" target="_blank" rel="noopener" data-text="feedback">Zgłoś uwagę</a>
+        <a href="./LICENSE" dir="ltr" data-text="license">Licencja MIT</a>
+      </footer>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" popover="manual"></div>
+</body>
+</html>

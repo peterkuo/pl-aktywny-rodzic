@@ -1,0 +1,21 @@
+{
+  "name": "Aktywny Rodzic 2026 · Kalkulator",
+  "short_name": "Aktywny Rodzic",
+  "description": "Kalkulator programu Aktywny Rodzic 2026 (Aktywni rodzice w pracy 1 500/1 900 zł, Aktywnie w żłobku, Aktywnie w domu 500 zł) + Rodzina 800+ — 100% offline.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f2",
+  "theme_color": "#f7f5f2",
+  "icons": [
+    {
+      "src": "./icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

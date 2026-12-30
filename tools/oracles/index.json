@@ -1,0 +1,1920 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "pl-aktywny-rodzic",
+  "cases": [
+    {
+      "id": "pl-01-default-couple-nursery-1150",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Spot Check #1: Couple, 18m, nursery 1,150 PLN + 350 meals, ZUS 6,000 + 4,806 -> Nursery 1,150 PLN (net stay 0) + 800+ = 1,950 PLN/mo; Work if non-nursery = 1,500 PLN; Home = 500 PLN."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "18",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "1150.00",
+        "nurseryMealFeePln": "350.00",
+        "parentAZusBasePln": "6000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "4806.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "575.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "activityQualified": true,
+        "workBenefitGrosze": "0",
+        "workBenefitIfNonNurseryGrosze": "150000",
+        "nurseryBenefitGrosze": "115000",
+        "parentNetStayFeeGrosze": "0",
+        "parentTotalNurseryCostGrosze": "35000",
+        "homeBenefitGrosze": "50000",
+        "rodzina800Grosze": "80000",
+        "bestTrackCode": "2",
+        "bestTrackBenefitGrosze": "115000",
+        "totalMonthlySupportGrosze": "195000",
+        "remainingWindowMonths": "18"
+      }
+    },
+    {
+      "id": "pl-02-nursery-cliff-2350-disqualified",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Spot Check #2: Nursery stay fee 2,350 > 2,200 PLN ceiling (M.P. 2026 poz. 318) -> Nursery 0 PLN, Work 0 PLN (Art. 9 ust. 1), Home fallback 500 PLN + 800+ = 1,300 PLN/mo."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "20",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "2350.00",
+        "nurseryMealFeePln": "400.00",
+        "parentAZusBasePln": "7500.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "5000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "1175.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "nurseryFeeExceedsCeiling": true,
+        "nurseryBenefitGrosze": "0",
+        "workBenefitGrosze": "0",
+        "workBenefitIfNonNurseryGrosze": "150000",
+        "parentNetStayFeeGrosze": "235000",
+        "parentTotalNurseryCostGrosze": "275000",
+        "homeBenefitGrosze": "50000",
+        "bestTrackCode": "3",
+        "bestTrackBenefitGrosze": "50000",
+        "totalMonthlySupportGrosze": "130000"
+      }
+    },
+    {
+      "id": "pl-03-disability-1900-pref-zus-30pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Spot Check #3: Disability pts 7&8 (1,900 PLN cap), Parent A 5,500 std + Parent B 1,441.80 pref (30%), nursery 2,100 <= 2,200 -> Nursery 1,900 (net stay 200) + 800+ = 2,700 PLN/mo; Home stays 500 PLN."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "15",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "2100.00",
+        "nurseryMealFeePln": "350.00",
+        "parentAZusBasePln": "5500.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "1441.80",
+        "parentBStatus": "preferential",
+        "disabilityPts7And8": true,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "1050.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "capGrosze": "190000",
+        "activityQualified": true,
+        "workBenefitIfNonNurseryGrosze": "190000",
+        "nurseryBenefitGrosze": "190000",
+        "parentNetStayFeeGrosze": "20000",
+        "homeBenefitGrosze": "50000",
+        "bestTrackCode": "2",
+        "totalMonthlySupportGrosze": "270000"
+      }
+    },
+    {
+      "id": "pl-04-single-earner-couple-home-500",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Spot Check #4: Couple 24m, Parent A 9,000 + Parent B 0 (fails 2,403 floor), no nursery -> Work 0, Nursery 0, Home 500 + 800+ = 1,300 PLN/mo; 12m remaining = 6,000 PLN."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "24",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "9000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "0.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "activityQualified": false,
+        "workBenefitGrosze": "0",
+        "nurseryBenefitGrosze": "0",
+        "homeBenefitGrosze": "50000",
+        "bestTrackCode": "3",
+        "totalMonthlySupportGrosze": "130000",
+        "remainingWindowMonths": "12",
+        "homeRemainingTotalGrosze": "600000"
+      }
+    },
+    {
+      "id": "pl-05-early-nursery-8m-single-pref-zus",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Spot Check #5: Child 8m (<12m), single parent on pref ZUS 1,441.80 (<4,806), nursery 1,800 -> Work 0, Home 0, Nursery 1,500 (net stay 300) + 800+ = 2,300 PLN/mo."
+      ],
+      "input": {
+        "householdType": "single",
+        "childAgeMonths": "8",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "1800.00",
+        "nurseryMealFeePln": "300.00",
+        "parentAZusBasePln": "1441.80",
+        "parentAStatus": "preferential",
+        "parentBZusBasePln": "0.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "900.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "activityQualified": false,
+        "workBenefitGrosze": "0",
+        "homeBenefitGrosze": "0",
+        "nurseryBenefitGrosze": "150000",
+        "parentNetStayFeeGrosze": "30000",
+        "bestTrackCode": "2",
+        "totalMonthlySupportGrosze": "230000"
+      }
+    },
+    {
+      "id": "pl-06-nursery-ceiling-exact-2200",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-04-01",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Exact ceiling 2,200.00 PLN qualifies -> Nursery 1,500.00 PLN, net stay fee 700.00 PLN."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "18",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "2200.00",
+        "nurseryMealFeePln": "450.00",
+        "parentAZusBasePln": "5000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "5000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "1100.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "nurseryFeeExceedsCeiling": false,
+        "nurseryBenefitGrosze": "150000",
+        "parentNetStayFeeGrosze": "70000",
+        "parentTotalNurseryCostGrosze": "115000",
+        "bestTrackCode": "2",
+        "totalMonthlySupportGrosze": "230000"
+      }
+    },
+    {
+      "id": "pl-07-nursery-ceiling-2200-01-cliff",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-04-01",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "1 grosz over ceiling (2,200.01 PLN) -> Nursery 0.00 PLN cliff; Home fallback 500.00 PLN + 800+ = 1,300.00 PLN."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "18",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "2200.01",
+        "nurseryMealFeePln": "450.00",
+        "parentAZusBasePln": "5000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "5000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "1100.01",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "nurseryFeeExceedsCeiling": true,
+        "nurseryBenefitGrosze": "0",
+        "parentNetStayFeeGrosze": "220001",
+        "bestTrackCode": "3",
+        "totalMonthlySupportGrosze": "130000"
+      }
+    },
+    {
+      "id": "pl-08-work-track-babciowe-couple-exact-50-50",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Couple exact 50% + 50% = 2,403.00 + 2,403.00 = 4,806.00 PLN, non-nursery 12m -> Work 1,500 + 800 = 2,300 PLN/mo."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "12",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "2403.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "2403.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "activityQualified": true,
+        "combinedZusBaseGrosze": "480600",
+        "workBenefitGrosze": "150000",
+        "bestTrackCode": "1",
+        "totalMonthlySupportGrosze": "230000",
+        "remainingWindowMonths": "24"
+      }
+    },
+    {
+      "id": "pl-09-work-track-couple-1-grosz-below-50pct",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Parent B 2,402.99 < 2,403.00 PLN (1 grosz short of 50% floor) even though combined 8,402.99 >= 4,806 -> Work 0, Home 500 + 800 = 1,300 PLN."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "12",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "6000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "2402.99",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "activityQualified": false,
+        "workBenefitGrosze": "0",
+        "homeBenefitGrosze": "50000",
+        "bestTrackCode": "3",
+        "totalMonthlySupportGrosze": "130000"
+      }
+    },
+    {
+      "id": "pl-10-work-track-couple-pref-30pct-below-100pct-combined",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Both parents on pref ZUS 1,441.80 each (meets 30% individual floor), but combined 2,883.60 < 4,806.00 -> Work 0, Home 500."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "18",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "1441.80",
+        "parentAStatus": "preferential",
+        "parentBZusBasePln": "1441.80",
+        "parentBStatus": "preferential",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "activityQualified": false,
+        "combinedZusBaseGrosze": "288360",
+        "workBenefitGrosze": "0",
+        "bestTrackCode": "3",
+        "totalMonthlySupportGrosze": "130000"
+      }
+    },
+    {
+      "id": "pl-11-work-track-couple-pref-30pct-plus-std-exact-100pct",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Parent A pref 1,441.80 (30%) + Parent B std 3,364.20 (>=2,403) = exact 4,806.00 (100%) -> Work 1,500 + 800 = 2,300 PLN."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "18",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "1441.80",
+        "parentAStatus": "preferential",
+        "parentBZusBasePln": "3364.20",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "activityQualified": true,
+        "combinedZusBaseGrosze": "480600",
+        "workBenefitGrosze": "150000",
+        "bestTrackCode": "1",
+        "totalMonthlySupportGrosze": "230000"
+      }
+    },
+    {
+      "id": "pl-12-work-track-couple-pref-1-grosz-below-30pct",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Parent A pref 1,441.79 < 1,441.80 (1 grosz short of 30% floor) -> Work 0, Home 500."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "18",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "1441.79",
+        "parentAStatus": "preferential",
+        "parentBZusBasePln": "5000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "activityQualified": false,
+        "workBenefitGrosze": "0",
+        "bestTrackCode": "3",
+        "totalMonthlySupportGrosze": "130000"
+      }
+    },
+    {
+      "id": "pl-13-ulga-na-start-imputed-30pct-couple",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Art. 10 ust. 4-7: Parent A ulga na start (0 entered -> imputed 1,441.80 PLN) + Parent B std 3,500.00 = 4,941.80 >= 4,806 -> Work 1,500 + 800 = 2,300 PLN."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "16",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "0.00",
+        "parentAStatus": "ulga_na_start",
+        "parentBZusBasePln": "3500.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "activityQualified": true,
+        "combinedZusBaseGrosze": "494180",
+        "workBenefitGrosze": "150000",
+        "bestTrackCode": "1",
+        "totalMonthlySupportGrosze": "230000"
+      }
+    },
+    {
+      "id": "pl-14-krus-uniformed-100pct-deemed",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Single parent in mandatory KRUS / uniformed service -> deemed 4,806.00 PLN (100%) -> Work 1,500 + 800 = 2,300 PLN."
+      ],
+      "input": {
+        "householdType": "single",
+        "childAgeMonths": "22",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "0.00",
+        "parentAStatus": "krus_uniformed",
+        "parentBZusBasePln": "0.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "activityQualified": true,
+        "combinedZusBaseGrosze": "480600",
+        "workBenefitGrosze": "150000",
+        "bestTrackCode": "1",
+        "totalMonthlySupportGrosze": "230000"
+      }
+    },
+    {
+      "id": "pl-15-single-parent-exact-4806-qualifies",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Single parent exact 4,806.00 PLN -> Work 1,500 + 800 = 2,300 PLN."
+      ],
+      "input": {
+        "householdType": "single",
+        "childAgeMonths": "14",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "4806.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "0.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "activityQualified": true,
+        "workBenefitGrosze": "150000",
+        "bestTrackCode": "1",
+        "totalMonthlySupportGrosze": "230000"
+      }
+    },
+    {
+      "id": "pl-16-single-parent-4805-99-fails",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Single parent 4,805.99 < 4,806.00 PLN -> Work 0, Home 500 + 800 = 1,300 PLN."
+      ],
+      "input": {
+        "householdType": "single",
+        "childAgeMonths": "14",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "4805.99",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "0.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "activityQualified": false,
+        "workBenefitGrosze": "0",
+        "homeBenefitGrosze": "50000",
+        "bestTrackCode": "3",
+        "totalMonthlySupportGrosze": "130000"
+      }
+    },
+    {
+      "id": "pl-17-single-parent-ulga-na-start-fails-100pct",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Single parent on ulga na start alone (imputed 1,441.80 < 4,806.00) -> fails 100% single-parent test -> Work 0, Home 500."
+      ],
+      "input": {
+        "householdType": "single",
+        "childAgeMonths": "18",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "0.00",
+        "parentAStatus": "ulga_na_start",
+        "parentBZusBasePln": "0.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "activityQualified": false,
+        "combinedZusBaseGrosze": "144180",
+        "workBenefitGrosze": "0",
+        "bestTrackCode": "3",
+        "totalMonthlySupportGrosze": "130000"
+      }
+    },
+    {
+      "id": "pl-18-age-11m-no-nursery-only-800plus",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Age 11m (<12m) and not in nursery -> all 3 Aktywny Rodzic tracks = 0 PLN; only 800+ = 800.00 PLN."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "11",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "6000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "6000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "workBenefitGrosze": "0",
+        "nurseryBenefitGrosze": "0",
+        "homeBenefitGrosze": "0",
+        "bestTrackCode": "0",
+        "rodzina800Grosze": "80000",
+        "totalMonthlySupportGrosze": "80000",
+        "remainingWindowMonths": "24"
+      }
+    },
+    {
+      "id": "pl-19-age-35m-last-eligible-month",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Age 35m (last month of 12-35m window) -> Work 1,500 + 800 = 2,300 PLN; remainingWindowMonths = 1."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "35",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "5000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "5000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "workBenefitGrosze": "150000",
+        "homeBenefitGrosze": "50000",
+        "bestTrackCode": "1",
+        "totalMonthlySupportGrosze": "230000",
+        "remainingWindowMonths": "1"
+      }
+    },
+    {
+      "id": "pl-20-age-36m-without-ext-zero",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Art. 15 ust. 1: Age 36m in June 2026 (withinNurserySchoolYear=true, before Aug 31 of school year turning 3) -> Nursery 1,400 + 800 = 2,200 PLN; Work/Home = 0."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "36",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "1400.00",
+        "nurseryMealFeePln": "300.00",
+        "parentAZusBasePln": "5000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "5000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "700.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "workBenefitGrosze": "0",
+        "nurseryBenefitGrosze": "140000",
+        "homeBenefitGrosze": "0",
+        "bestTrackCode": "2",
+        "totalMonthlySupportGrosze": "220000",
+        "remainingWindowMonths": "0"
+      }
+    },
+    {
+      "id": "pl-21-age-40m-with-preschool-unavailable-ext4",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Art. 15 ust. 1: Age 40m with preschoolUnavailableExtTo4=true, nursery 1,400 -> Nursery 1,400 + 800 = 2,200 PLN; Work/Home = 0."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "40",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "1400.00",
+        "nurseryMealFeePln": "300.00",
+        "parentAZusBasePln": "5000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "5000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": true,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "700.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "workBenefitGrosze": "0",
+        "homeBenefitGrosze": "0",
+        "nurseryBenefitGrosze": "140000",
+        "parentNetStayFeeGrosze": "0",
+        "bestTrackCode": "2",
+        "totalMonthlySupportGrosze": "220000"
+      }
+    },
+    {
+      "id": "pl-22-shared-custody-work-1500-split-750",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Alternating custody (opieka naprzemienna) non-nursery: Work 1,500/2 = 750 + 800+/2 = 400 = 1,150 PLN/mo per parent."
+      ],
+      "input": {
+        "householdType": "single",
+        "childAgeMonths": "18",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "6000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "0.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": true,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "workBenefitGrosze": "75000",
+        "homeBenefitGrosze": "25000",
+        "rodzina800Grosze": "40000",
+        "bestTrackCode": "1",
+        "totalMonthlySupportGrosze": "115000"
+      }
+    },
+    {
+      "id": "pl-23-shared-custody-nursery-fee-share-cap-art15-8",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Art. 15 ust. 8 alternating custody: total stay fee 1,200 PLN -> parent share 600 PLN < half cap 750 PLN -> nursery benefit = 600 PLN (net stay 0) + 400 (800+/2) = 1,000 PLN."
+      ],
+      "input": {
+        "householdType": "single",
+        "childAgeMonths": "18",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "1200.00",
+        "nurseryMealFeePln": "300.00",
+        "parentAZusBasePln": "6000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "0.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": true,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "600.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "parentStayFeeShareGrosze": "60000",
+        "nurseryBenefitGrosze": "60000",
+        "parentNetStayFeeGrosze": "0",
+        "parentTotalNurseryCostGrosze": "15000",
+        "rodzina800Grosze": "40000",
+        "bestTrackCode": "2",
+        "totalMonthlySupportGrosze": "100000"
+      }
+    },
+    {
+      "id": "pl-24-shared-custody-nursery-disability-950-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Art. 15 ust. 8 alternating custody + disability: stay fee 2,100 -> parent share 1,050, half disability cap 950 -> nursery 950 (net stay 100) + 400 = 1,350 PLN."
+      ],
+      "input": {
+        "householdType": "single",
+        "childAgeMonths": "20",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "2100.00",
+        "nurseryMealFeePln": "400.00",
+        "parentAZusBasePln": "5000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "0.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": true,
+        "include800Plus": true,
+        "sharedCustody": true,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "1050.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "parentStayFeeShareGrosze": "105000",
+        "nurseryBenefitGrosze": "95000",
+        "parentNetStayFeeGrosze": "10000",
+        "rodzina800Grosze": "40000",
+        "bestTrackCode": "2",
+        "totalMonthlySupportGrosze": "135000"
+      }
+    },
+    {
+      "id": "pl-25-prior-rko-11700-caps-home-at-300",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Art. 75 ust. 10-11: prior RKO 11,700 PLN leaves 300 PLN remaining out of 12,000 PLN cap -> Home capped at 300 PLN + 800+ = 1,100 PLN."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "24",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "5000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "0.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "11700.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "remainingHomeCapGrosze": "30000",
+        "homeBenefitGrosze": "30000",
+        "homeRemainingTotalGrosze": "30000",
+        "bestTrackCode": "3",
+        "totalMonthlySupportGrosze": "110000"
+      }
+    },
+    {
+      "id": "pl-26-prior-rko-12000-exhausted",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Art. 75 ust. 10-11: prior RKO 12,000 PLN exhausts Home cap -> Home 0 PLN, only 800+ = 800 PLN."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "24",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "5000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "0.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "12000.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "remainingHomeCapGrosze": "0",
+        "homeBenefitGrosze": "0",
+        "bestTrackCode": "0",
+        "totalMonthlySupportGrosze": "80000"
+      }
+    },
+    {
+      "id": "pl-27-low-nursery-fee-350-vs-home-500",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Municipal nursery stay fee 350 PLN < 500 PLN Home -> Nursery gives 350 PLN, Home gives 500 PLN (bestTrackCode=3, 500+800=1,300 PLN if parent opts for Home over Nursery)."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "20",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "350.00",
+        "nurseryMealFeePln": "250.00",
+        "parentAZusBasePln": "5000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "5000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "175.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "nurseryBenefitGrosze": "35000",
+        "homeBenefitGrosze": "50000",
+        "bestTrackCode": "3",
+        "bestTrackBenefitGrosze": "50000",
+        "totalMonthlySupportGrosze": "130000"
+      }
+    },
+    {
+      "id": "pl-28-without-800plus-toggle-off",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "include800Plus=false on 2026-12-31 -> Work 1,900 (disability) + 0 = 1,900 PLN/mo."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "18",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "5000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "5000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": true,
+        "include800Plus": false,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "workBenefitGrosze": "190000",
+        "rodzina800Grosze": "0",
+        "bestTrackCode": "1",
+        "totalMonthlySupportGrosze": "190000"
+      }
+    },
+    {
+      "id": "pl-29-single-ulga-residual-6000-fails",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Art. 10 ust. 4: Single parent on ulga_na_start has fixed imputed base 1,441.80 PLN regardless of residual 6,000 PLN input -> fails 4,806 PLN single-parent test -> Work 0, Home 500 + 800 = 1,300 PLN."
+      ],
+      "input": {
+        "householdType": "single",
+        "childAgeMonths": "18",
+        "attendsNursery": false,
+        "nurseryStayFeePln": "0.00",
+        "nurseryMealFeePln": "0.00",
+        "parentAZusBasePln": "6000.00",
+        "parentAStatus": "ulga_na_start",
+        "parentBZusBasePln": "0.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "0.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "combinedZusBaseGrosze": "144180",
+        "activityQualified": false,
+        "workBenefitGrosze": "0",
+        "homeBenefitGrosze": "50000",
+        "bestTrackCode": "3",
+        "totalMonthlySupportGrosze": "130000"
+      }
+    },
+    {
+      "id": "pl-30-nursery-4m-under-20-weeks-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Nursery Act Art. 7: Child aged 4m (<20 weeks / 5m) is ineligible for institutional nursery track -> Nursery 0, Work 0, Home 0; only 800+ = 800 PLN."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "4",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "1500.00",
+        "nurseryMealFeePln": "300.00",
+        "parentAZusBasePln": "6000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "6000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "750.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "nurseryBenefitGrosze": "0",
+        "workBenefitGrosze": "0",
+        "homeBenefitGrosze": "0",
+        "bestTrackCode": "0",
+        "totalMonthlySupportGrosze": "80000"
+      }
+    },
+    {
+      "id": "pl-31-age-36m-after-school-year-zero",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Art. 15 ust. 1: Age 36m after school year turning 3 ended (withinNurserySchoolYear=false, extTo4=false) -> Nursery 0, Work 0, Home 0; only 800+ = 800 PLN."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "36",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "1400.00",
+        "nurseryMealFeePln": "300.00",
+        "parentAZusBasePln": "5000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "5000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": false,
+        "parentStayFeeSharePln": "700.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "workBenefitGrosze": "0",
+        "nurseryBenefitGrosze": "0",
+        "homeBenefitGrosze": "0",
+        "bestTrackCode": "0",
+        "totalMonthlySupportGrosze": "80000"
+      }
+    },
+    {
+      "id": "pl-32-shared-custody-unequal-fee-share-300",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Art. 15 ust. 8 alternating custody unequal fee share: total stay fee 1,800 PLN, parent pays 300 PLN (< 750 PLN half cap) -> Nursery 300 PLN (not 750!), net stay 0, + 400 (800+/2) = 700 PLN."
+      ],
+      "input": {
+        "householdType": "single",
+        "childAgeMonths": "18",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "1800.00",
+        "nurseryMealFeePln": "300.00",
+        "parentAZusBasePln": "6000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "0.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": true,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "300.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "parentStayFeeShareGrosze": "30000",
+        "nurseryBenefitGrosze": "30000",
+        "parentNetStayFeeGrosze": "0",
+        "rodzina800Grosze": "40000",
+        "bestTrackCode": "2",
+        "totalMonthlySupportGrosze": "70000"
+      }
+    },
+    {
+      "id": "pl-33-nursery-4m-reached-20-weeks-eligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-05-21",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Nursery Act Art. 7: Child born 2026-01-01 reaches exact 20 weeks on 2026-05-21 (age 4m, reached20Weeks=true) -> Nursery eligible 1,500 PLN + 800+ = 2,300 PLN/mo; Work/Home = 0."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "4",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "1500.00",
+        "nurseryMealFeePln": "300.00",
+        "parentAZusBasePln": "6000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "6000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": false,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "750.00",
+        "reached20Weeks": true
+      },
+      "expected": {
+        "nurseryBenefitGrosze": "150000",
+        "workBenefitGrosze": "0",
+        "homeBenefitGrosze": "0",
+        "parentNetStayFeeGrosze": "0",
+        "bestTrackCode": "2",
+        "totalMonthlySupportGrosze": "230000"
+      }
+    },
+    {
+      "id": "pl-34-nursery-48m-extended-school-year-eligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "pl-aktywny-rodzic-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "pl-aktywny-rodzic-2026"
+      ],
+      "derivation": [
+        "Art. 15 ust. 1: Child aged 48m with preschoolUnavailableExtTo4=true and withinNurserySchoolYear=true (before Aug 31 of school year turning 4) -> Nursery 1,400 PLN + 800+ = 2,200 PLN/mo; Work/Home = 0."
+      ],
+      "input": {
+        "householdType": "couple",
+        "childAgeMonths": "48",
+        "attendsNursery": true,
+        "nurseryStayFeePln": "1400.00",
+        "nurseryMealFeePln": "300.00",
+        "parentAZusBasePln": "5000.00",
+        "parentAStatus": "standard",
+        "parentBZusBasePln": "5000.00",
+        "parentBStatus": "standard",
+        "disabilityPts7And8": false,
+        "include800Plus": true,
+        "sharedCustody": false,
+        "preschoolUnavailableExtTo4": true,
+        "priorRkoClaimedPln": "0.00",
+        "withinNurserySchoolYear": true,
+        "parentStayFeeSharePln": "700.00",
+        "reached20Weeks": false
+      },
+      "expected": {
+        "nurseryBenefitGrosze": "140000",
+        "workBenefitGrosze": "0",
+        "homeBenefitGrosze": "0",
+        "bestTrackCode": "2",
+        "totalMonthlySupportGrosze": "220000"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "2000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,150.00",
+        null
+      ],
+      "extra": [
+        [
+          "1150.00",
+          115000
+        ],
+        [
+          "2200.00",
+          220000
+        ],
+        [
+          "2200.01",
+          220001
+        ],
+        [
+          "1441.80",
+          144180
+        ]
+      ],
+      "basis": "PL-AR-AMOUNT-PLN-2DP"
+    },
+    "fields": {
+      "nurseryStayFeeField": {
+        "field": "nurseryStayFeePln",
+        "outputId": "nurseryBenefitGrosze",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1150.00",
+          115000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "1150.123",
+            null
+          ],
+          [
+            "99999999",
+            null
+          ],
+          [
+            "1500.00",
+            150000
+          ]
+        ],
+        "basis": "PL-AR-FIELD-NURSERY-STAY-FEE"
+      },
+      "childAgeField": {
+        "field": "childAgeMonths",
+        "outputId": "totalMonthlySupportGrosze",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "18",
+          195000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "60",
+            null
+          ],
+          [
+            "18.5",
+            null
+          ],
+          [
+            "8",
+            195000
+          ]
+        ],
+        "basis": "PL-AR-FIELD-CHILD-AGE-MONTHS"
+      },
+      "parentAZusField": {
+        "field": "parentAZusBasePln",
+        "outputId": "combinedZusBaseGrosze",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "6000.00",
+          1080600
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100",
+            null
+          ],
+          [
+            "6000.999",
+            null
+          ],
+          [
+            "5000.00",
+            980600
+          ]
+        ],
+        "basis": "PL-AR-FIELD-PARENT-A-ZUS"
+      },
+      "parentBZusField": {
+        "field": "parentBZusBasePln",
+        "outputId": "combinedZusBaseGrosze",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "4806.00",
+          1080600
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2403.00",
+            840300
+          ]
+        ],
+        "basis": "PL-AR-FIELD-PARENT-B-ZUS"
+      },
+      "priorRkoField": {
+        "field": "priorRkoClaimedPln",
+        "outputId": "remainingHomeCapGrosze",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0.00",
+          1200000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-50",
+            null
+          ],
+          [
+            "12000.01",
+            null
+          ],
+          [
+            "6000.00",
+            600000
+          ]
+        ],
+        "basis": "PL-AR-FIELD-PRIOR-RKO"
+      },
+      "nurseryMealField": {
+        "field": "nurseryMealFeePln",
+        "outputId": "parentTotalNurseryCostGrosze",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "350.00",
+          35000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5",
+            null
+          ],
+          [
+            "400.00",
+            40000
+          ]
+        ],
+        "basis": "PL-AR-FIELD-NURSERY-MEALS"
+      }
+    },
+    "boundaries": {
+      "nurseryCeiling2200Cliff": {
+        "field": "nurseryStayFeePln",
+        "outputId": "nurseryBenefitGrosze",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "nurseryStayFeePln": "2199.99"
+          },
+          150000
+        ],
+        "at": [
+          {
+            "nurseryStayFeePln": "2200.00"
+          },
+          150000
+        ],
+        "after": [
+          {
+            "nurseryStayFeePln": "2200.01"
+          },
+          0
+        ],
+        "basis": "PL-AR-BOUNDARY-CEILING-2200"
+      },
+      "nurseryCap1500": {
+        "field": "nurseryStayFeePln",
+        "outputId": "nurseryBenefitGrosze",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "nurseryStayFeePln": "1499.99"
+          },
+          149999
+        ],
+        "at": [
+          {
+            "nurseryStayFeePln": "1500.00"
+          },
+          150000
+        ],
+        "after": [
+          {
+            "nurseryStayFeePln": "1500.01"
+          },
+          150000
+        ],
+        "basis": "PL-AR-BOUNDARY-NURSERY-CAP-1500"
+      },
+      "nurseryDisabilityCap1900": {
+        "field": "nurseryStayFeePln",
+        "outputId": "nurseryBenefitGrosze",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "disabilityPts7And8": true,
+            "nurseryStayFeePln": "1899.99"
+          },
+          189999
+        ],
+        "at": [
+          {
+            "disabilityPts7And8": true,
+            "nurseryStayFeePln": "1900.00"
+          },
+          190000
+        ],
+        "after": [
+          {
+            "disabilityPts7And8": true,
+            "nurseryStayFeePln": "2100.00"
+          },
+          190000
+        ],
+        "basis": "PL-AR-BOUNDARY-DISABILITY-1900"
+      },
+      "zusCouple50PctFloor2403": {
+        "field": "parentBZusBasePln",
+        "outputId": "workBenefitGrosze",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "attendsNursery": false,
+            "parentAZusBasePln": "6000.00",
+            "parentBZusBasePln": "2402.99"
+          },
+          0
+        ],
+        "at": [
+          {
+            "attendsNursery": false,
+            "parentAZusBasePln": "6000.00",
+            "parentBZusBasePln": "2403.00"
+          },
+          150000
+        ],
+        "after": [
+          {
+            "attendsNursery": false,
+            "parentAZusBasePln": "6000.00",
+            "parentBZusBasePln": "2403.01"
+          },
+          150000
+        ],
+        "basis": "PL-AR-BOUNDARY-ZUS-50PCT-2403"
+      },
+      "zusCouplePref30PctFloor1441_80": {
+        "field": "parentBZusBasePln",
+        "outputId": "workBenefitGrosze",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "attendsNursery": false,
+            "parentAZusBasePln": "5000.00",
+            "parentBStatus": "preferential",
+            "parentBZusBasePln": "1441.79"
+          },
+          0
+        ],
+        "at": [
+          {
+            "attendsNursery": false,
+            "parentAZusBasePln": "5000.00",
+            "parentBStatus": "preferential",
+            "parentBZusBasePln": "1441.80"
+          },
+          150000
+        ],
+        "after": [
+          {
+            "attendsNursery": false,
+            "parentAZusBasePln": "5000.00",
+            "parentBStatus": "preferential",
+            "parentBZusBasePln": "1441.81"
+          },
+          150000
+        ],
+        "basis": "PL-AR-BOUNDARY-ZUS-30PCT-1441-80"
+      },
+      "zusSingleParent100PctFloor4806": {
+        "field": "parentAZusBasePln",
+        "outputId": "workBenefitGrosze",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "householdType": "single",
+            "attendsNursery": false,
+            "parentAZusBasePln": "4805.99"
+          },
+          0
+        ],
+        "at": [
+          {
+            "householdType": "single",
+            "attendsNursery": false,
+            "parentAZusBasePln": "4806.00"
+          },
+          150000
+        ],
+        "after": [
+          {
+            "householdType": "single",
+            "attendsNursery": false,
+            "parentAZusBasePln": "4806.01"
+          },
+          150000
+        ],
+        "basis": "PL-AR-BOUNDARY-SINGLE-100PCT-4806"
+      },
+      "ageWindowLower12m": {
+        "field": "childAgeMonths",
+        "outputId": "workBenefitGrosze",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "attendsNursery": false,
+            "childAgeMonths": "11"
+          },
+          0
+        ],
+        "at": [
+          {
+            "attendsNursery": false,
+            "childAgeMonths": "12"
+          },
+          150000
+        ],
+        "after": [
+          {
+            "attendsNursery": false,
+            "childAgeMonths": "13"
+          },
+          150000
+        ],
+        "basis": "PL-AR-BOUNDARY-AGE-12M"
+      },
+      "ageWindowUpper35m": {
+        "field": "childAgeMonths",
+        "outputId": "workBenefitGrosze",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "attendsNursery": false,
+            "childAgeMonths": "34"
+          },
+          150000
+        ],
+        "at": [
+          {
+            "attendsNursery": false,
+            "childAgeMonths": "35"
+          },
+          150000
+        ],
+        "after": [
+          {
+            "attendsNursery": false,
+            "childAgeMonths": "36"
+          },
+          0
+        ],
+        "basis": "PL-AR-BOUNDARY-AGE-35M"
+      },
+      "priorRkoCap12000": {
+        "field": "priorRkoClaimedPln",
+        "outputId": "homeBenefitGrosze",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "attendsNursery": false,
+            "priorRkoClaimedPln": "11500.00"
+          },
+          50000
+        ],
+        "at": [
+          {
+            "attendsNursery": false,
+            "priorRkoClaimedPln": "11700.00"
+          },
+          30000
+        ],
+        "after": [
+          {
+            "attendsNursery": false,
+            "priorRkoClaimedPln": "12000.00"
+          },
+          0
+        ],
+        "basis": "PL-AR-BOUNDARY-PRIOR-RKO-12000"
+      },
+      "sharedCustodyNurseryFeeShare": {
+        "field": "parentStayFeeSharePln",
+        "outputId": "nurseryBenefitGrosze",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "sharedCustody": true,
+            "nurseryStayFeePln": "1800.00",
+            "parentStayFeeSharePln": "300.00"
+          },
+          30000
+        ],
+        "at": [
+          {
+            "sharedCustody": true,
+            "nurseryStayFeePln": "1800.00",
+            "parentStayFeeSharePln": "750.00"
+          },
+          75000
+        ],
+        "after": [
+          {
+            "sharedCustody": true,
+            "nurseryStayFeePln": "1800.00",
+            "parentStayFeeSharePln": "900.00"
+          },
+          75000
+        ],
+        "basis": "PL-AR-BOUNDARY-SHARED-CUSTODY-ART15-8"
+      },
+      "nurseryMinAge20Weeks": {
+        "field": "reached20Weeks",
+        "outputId": "nurseryBenefitGrosze",
+        "evaluationDate": "2026-05-21",
+        "before": [
+          {
+            "attendsNursery": true,
+            "nurseryStayFeePln": "1150.00",
+            "childAgeMonths": "4",
+            "reached20Weeks": false
+          },
+          0
+        ],
+        "at": [
+          {
+            "attendsNursery": true,
+            "nurseryStayFeePln": "1150.00",
+            "childAgeMonths": "4",
+            "reached20Weeks": true
+          },
+          115000
+        ],
+        "after": [
+          {
+            "attendsNursery": true,
+            "nurseryStayFeePln": "1150.00",
+            "childAgeMonths": "5",
+            "reached20Weeks": false
+          },
+          115000
+        ],
+        "basis": "PL-AR-BOUNDARY-NURSERY-20-WEEKS"
+      },
+      "nurseryExtendedAge48m": {
+        "field": "childAgeMonths",
+        "outputId": "nurseryBenefitGrosze",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "attendsNursery": true,
+            "nurseryStayFeePln": "1150.00",
+            "childAgeMonths": "48",
+            "preschoolUnavailableExtTo4": false,
+            "withinNurserySchoolYear": true
+          },
+          0
+        ],
+        "at": [
+          {
+            "attendsNursery": true,
+            "nurseryStayFeePln": "1150.00",
+            "childAgeMonths": "48",
+            "preschoolUnavailableExtTo4": true,
+            "withinNurserySchoolYear": true
+          },
+          115000
+        ],
+        "after": [
+          {
+            "attendsNursery": true,
+            "nurseryStayFeePln": "1150.00",
+            "childAgeMonths": "48",
+            "preschoolUnavailableExtTo4": true,
+            "withinNurserySchoolYear": false
+          },
+          0
+        ],
+        "basis": "PL-AR-BOUNDARY-NURSERY-EXT-AGE4-48M"
+      }
+    }
+  }
+}

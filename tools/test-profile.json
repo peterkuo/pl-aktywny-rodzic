@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "波蘭 2026 Program Aktywny Rodzic（Aktywni rodzice w pracy 1,500/1,900 PLN、Aktywnie w żłobku 2,200 PLN 上限懸崖、Aktywnie w domu 500 PLN 與 12,000 PLN 終身上限扣除既有 RKO）＋ Rodzina 800+ 之桌機單屏、手機觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵盤、手機觸控、波英雙語與離線單檔查核",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "pl-aktywny-rodzic-2026",
+      "name": "輸入家庭型態（雙親／單親）、幼兒月齡（0–47m）、托嬰月費與餐費、父母 ZUS 保費基數與身分別（標準 50%／優惠 30%／ulga na start／KRUS）、身障 7&8 款、800+ 與輪流監護，即時比較三軌互斥給付與每月總補助",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見最優路徑、每月總補助、800+ 疊加與托嬰自付餘額",
+          "fallback": "保留完整數值輸入、4 組情境快捷鍵與三軌比較明細",
+          "reason": "波蘭育兒家庭於手機快速比較 babciowe、托嬰補助與居家補助"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向寬度下無水平捲動或遮蓋，所有操作熱區 ≥ 44px",
+          "fallback": "維持垂直捲動與完整輸入結果對照",
+          "reason": "行動裝置橫向檢視與平板觸控畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左輸入右結果雙欄一屏收斂，支援鍵盤輸入、複製摘要、乾淨分享、CSV 匯出與 A4 列印",
+          "fallback": "窄視窗自動退回單欄卡片，保留全部功能",
+          "reason": "桌面瀏覽器核對 2026 波蘭 Aktywny Rodzic 三軌資格與 ZUS 門檻"
+        }
+      ]
+    }
+  ]
+}
